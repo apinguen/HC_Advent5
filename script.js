@@ -1,5 +1,6 @@
 const objects = document.querySelectorAll(".object");
 const stage = document.querySelector(".stage");
+const bubbler = document.getElementById("bubbler");
 
 // 1. grab the glass from the page
 const glass = document.querySelector(".magnifying-glass");
@@ -40,3 +41,13 @@ document.onkeydown = function (event) {
         }
     }
 };
+
+setInterval(() => {
+    const bubble = document.createElement('div');
+    const size = 6 + Math.random() * 12;
+    bubble.className = 'bubble';
+    bubble.style.width = bubble.style.height = size + 'px';
+    bubble.style.setProperty('--drift', (Math.random() * 40 - 20) + 'px');
+    bubbler.appendChild(bubble);
+    bubble.addEventListener('animationend', () => bubble.remove());
+}, 300);
