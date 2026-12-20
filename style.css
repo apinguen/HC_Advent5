@@ -157,6 +157,12 @@ body {
     box-sizing: border-box;
     box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.8);
     z-index: 10;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.85);
+    transition: box-shadow 0.4s;
+}
+
+.stage[class*="open-"] .magnifying-glass {
+    box-shadow: none;
 }
 
 .magnifying-glass::after {
